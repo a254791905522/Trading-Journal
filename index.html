@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Journal — Notes Vault | Secure Trade Diary for iPhone & iPad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #07090d;
+            --bg-panel: #0f1419;
+            --border: rgba(234, 179, 8, 0.22);
+            --text: #e8eaed;
+            --muted: #8b949e;
+            --gain: #3fb950;
+            --loss: #f85149;
+            --accent: #eab308;
+            --grid: rgba(234, 179, 8, 0.06);
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 32px 20px 48px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            top: -20%;
+            right: -25%;
+            background: radial-gradient(ellipse, rgba(234, 179, 8, 0.08) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ticker-strip {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 28px;
+            max-width: 920px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .ticker-strip .up { color: var(--gain); }
+        .ticker-strip .down { color: var(--loss); }
+
+        .shell {
+            max-width: 920px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            border: 1px solid var(--border);
+            background: linear-gradient(165deg, var(--bg-panel) 0%, #0a0e12 100%);
+            border-radius: 4px;
+            padding: 40px 36px 44px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 24px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .app-mark {
+            width: 96px;
+            height: 96px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #1a1f26 0%, #0d1117 100%);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 0.65rem;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            line-height: 1.35;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .hero-copy h1 {
+            font-size: clamp(1.75rem, 4vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .hero-copy h1 span {
+            color: var(--accent);
+        }
+
+        .tagline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--gain);
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+        }
+
+        .lede {
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            max-width: 620px;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .pill {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            padding: 6px 12px;
+            border: 1px solid rgba(139, 148, 158, 0.35);
+            color: var(--muted);
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pill.highlight {
+            border-color: var(--border);
+            color: var(--accent);
+        }
+
+        .cta-row {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            color: #0a0a0a;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 24px rgba(234, 179, 8, 0.25);
+        }
+
+        .btn-store:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(234, 179, 8, 0.35);
+        }
+
+        .cta-note {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .sections {
+            margin-top: 36px;
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 720px) {
+            .sections {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .panel {
+            border: 1px solid rgba(139, 148, 158, 0.2);
+            background: rgba(15, 20, 25, 0.85);
+            border-radius: 4px;
+            padding: 22px 22px 20px;
+        }
+
+        .panel h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(234, 179, 8, 0.15);
+        }
+
+        .panel ul {
+            list-style: none;
+        }
+
+        .panel li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #c9d1d9;
+        }
+
+        .panel li:last-child {
+            margin-bottom: 0;
+        }
+
+        .panel li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 6px;
+            height: 6px;
+            background: var(--gain);
+            border-radius: 1px;
+        }
+
+        .panel.wide {
+            grid-column: 1 / -1;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(139, 148, 158, 0.2);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <p class="ticker-strip" aria-hidden="true">
+        <span class="up">LOCAL</span> · 100% OFFLINE · <span class="down">NO CLOUD</span> · PIN + FACE ID · JSON EXPORT · MARKDOWN NOTES
+    </p>
+
+    <div class="shell">
+        <header class="hero">
+            <div class="hero-top">
+                <div class="app-mark" aria-hidden="true">TJ<br>NV</div>
+                <div class="hero-copy">
+                    <h1>Trading Journal <span>— Notes Vault</span></h1>
+                    <p class="tagline">// Secure trade diary &amp; notes</p>
+                    <p class="lede">Track every trade, capture your thoughts, and lock your journal with PIN and Face ID. Built for traders who want the numbers <em>and</em> the mindset behind each decision — private, offline, no accounts.</p>
+                    <div class="meta-row">
+                        <span class="pill highlight">Free</span>
+                        <span class="pill">iPhone &amp; iPad</span>
+                        <span class="pill">iOS 18.2+</span>
+                        <span class="pill">No ads · No subscriptions</span>
+                    </div>
+                    <div class="cta-row">
+                        <a href="https://apps.apple.com/us/app/trading-journal-notes-vault/id6761381455?uo=4" class="btn-store" target="_blank" rel="noopener noreferrer">Get on the App Store</a>
+                        <span class="cta-note">Productivity · English · 9+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sections">
+                <div class="panel">
+                    <h2>Journal your trades</h2>
+                    <ul>
+                        <li>Log ticker, entry/exit, P&amp;L, and Long/Short.</li>
+                        <li>Rich notes with Markdown and a formatting toolbar.</li>
+                        <li>Session mood — 12+ presets or your own labels.</li>
+                        <li>Attach chart photos from library or camera.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h2>Organize &amp; search</h2>
+                    <ul>
+                        <li>Custom color-coded tags for categories.</li>
+                        <li>Filter by tag, favorites, or keyword.</li>
+                        <li>Full-text search across titles, notes, tickers, tags.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h2>Secure &amp; private</h2>
+                    <ul>
+                        <li>Optional PIN with Face ID / Touch ID.</li>
+                        <li>Everything stays on your device — nothing uploaded.</li>
+                        <li>No accounts, no servers, no tracking.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h2>Built for daily use</h2>
+                    <ul>
+                        <li>Light and Dark mode.</li>
+                        <li>Export your journal as JSON anytime.</li>
+                        <li>Clean, distraction-free UI on iPhone and iPad.</li>
+                    </ul>
+                </div>
+                <div class="panel wide">
+                    <h2>Why not a spreadsheet?</h2>
+                    <ul>
+                        <li>Your trades deserve more than rows — capture context, emotion, and setup images in one vault.</li>
+                        <li>No cloud rent: your data, your phone, your rules.</li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <footer class="footer">
+            <p><a href="privacy.html">Privacy Policy</a> · © Trading Journal — Notes Vault · LOOWZ Studio</p>
+        </footer>
+    </div>
+</body>
+
+</html>

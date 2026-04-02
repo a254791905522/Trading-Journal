@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Statement — Trading Journal · Notes Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #07090d;
+            --surface: #0f1419;
+            --line: rgba(234, 179, 8, 0.2);
+            --text: #e8eaed;
+            --dim: #8b949e;
+            --accent: #eab308;
+            --ok: #3fb950;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.65;
+        }
+
+        .layout {
+            display: grid;
+            max-width: 1100px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 880px) {
+            .layout {
+                grid-template-columns: 240px 1fr;
+            }
+        }
+
+        aside {
+            border-bottom: 1px solid var(--line);
+            padding: 28px 24px 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        @media (min-width: 880px) {
+            aside {
+                border-bottom: none;
+                border-right: 1px solid var(--line);
+                position: sticky;
+                top: 0;
+                align-self: start;
+                min-height: 100vh;
+            }
+        }
+
+        aside .brand {
+            color: var(--accent);
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.14em;
+        }
+
+        aside .doc-id {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(139, 148, 158, 0.25);
+            line-height: 1.8;
+        }
+
+        main {
+            padding: 32px 24px 56px;
+            max-width: 720px;
+        }
+
+        @media (min-width: 880px) {
+            main {
+                padding: 48px 48px 64px;
+            }
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--ok);
+            margin-bottom: 28px;
+        }
+
+        .updated {
+            font-size: 0.9rem;
+            color: var(--dim);
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(139, 148, 158, 0.2);
+        }
+
+        article {
+            margin-bottom: 36px;
+        }
+
+        article h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        article p {
+            color: #c9d1d9;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        article p:last-child {
+            margin-bottom: 0;
+        }
+
+        .callout {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            color: #c9d1d9;
+        }
+
+        dl {
+            margin: 16px 0;
+        }
+
+        dt {
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 16px;
+            font-size: 0.95rem;
+        }
+
+        dt:first-child {
+            margin-top: 0;
+        }
+
+        dd {
+            color: var(--dim);
+            margin: 6px 0 0 0;
+            padding-left: 0;
+            font-size: 0.92rem;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: #facc15;
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-top: 40px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-decoration: none;
+            border: 1px solid rgba(139, 148, 158, 0.4);
+            padding: 10px 18px;
+            border-radius: 2px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-back:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <aside>
+            <div class="brand">Trading Journal</div>
+            <div>Notes Vault</div>
+            <div class="doc-id">
+                DOC · PRIV-01<br>
+                SCOPE · MOBILE<br>
+                REGION · GLOBAL
+            </div>
+        </aside>
+
+        <main>
+            <h1>Privacy statement</h1>
+            <p class="subtitle">Local-first journaling — minimal data footprint</p>
+            <p class="updated">Last reviewed: April 2, 2026 · Applies to the iOS and iPadOS application <strong>Trading Journal — Notes Vault</strong> published by Said Lamaarague (LOOWZ Studio).</p>
+
+            <article>
+                <h2>01 · Scope</h2>
+                <p>This statement explains how privacy works when you use Trading Journal — Notes Vault (the “App”). It supplements information shown on the App Store and any developer-hosted policy at <a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">loowz.com/privacy</a>. If anything conflicts, the version that best reflects the App’s current behavior should prevail for that product.</p>
+            </article>
+
+            <article>
+                <h2>02 · What the App is designed to do</h2>
+                <p>The App is a productivity tool for recording trades, notes, tags, moods, and attachments. Optional device security (for example PIN and biometric unlock) is provided by Apple’s system APIs. Your journal content is intended to remain on the device unless you explicitly export it (for example as JSON) or share it through actions you initiate outside this policy’s control.</p>
+            </article>
+
+            <article>
+                <h2>03 · Data collection by the developer</h2>
+                <div class="callout">
+                    The developer has indicated that this App does not collect data from you for tracking or analytics in the manner described on the App Store listing (Data Not Collected).
+                </div>
+                <p>We do not operate sign-in accounts inside the App for journaling, do not require you to create a profile to use core features, and do not sell your trade journal as a commercial data product. Operational support may still require you to contact us through channels you choose (email, website forms, etc.); anything you send there is governed by that channel and this document where relevant.</p>
+            </article>
+
+            <article>
+                <h2>04 · Where your information lives</h2>
+                <p>Trade entries, notes, images you attach, tags, and app preferences are stored locally on your iPhone or iPad using standard on-device storage. They are not uploaded to our servers as part of normal App operation. Deleting the App or clearing its data (where iOS allows) typically removes that local content unless you have made separate backups through Apple or third-party tools.</p>
+            </article>
+
+            <article>
+                <h2>05 · Apple and system services</h2>
+                <p>Biometric authentication, Keychain, and other iOS features are provided by Apple under Apple’s terms and privacy policies. Opening links (such as the App Store or developer website) leaves the App and is subject to those sites’ practices.</p>
+            </article>
+
+            <article>
+                <h2>06 · Children</h2>
+                <p>The App is rated 9+ on the App Store. It is not directed at collecting personal information from children. Parents and guardians should use device parental controls as appropriate.</p>
+            </article>
+
+            <article>
+                <h2>07 · International users</h2>
+                <p>Because journaling data stays on your device by default, cross-border transfers of your journal content by us do not occur through the App itself. Laws such as GDPR or CCPA may still apply to how we handle communications if you contact us from those regions.</p>
+            </article>
+
+            <article>
+                <h2>08 · Changes</h2>
+                <p>We may update this page when the App or legal context changes. The “Last reviewed” date at the top will be adjusted accordingly. Material changes may also be reflected on the App Store or developer site.</p>
+            </article>
+
+            <article>
+                <h2>09 · Contact</h2>
+                <dl>
+                    <dt>Developer</dt>
+                    <dd>Said Lamaarague · LOOWZ Studio</dd>
+                    <dt>Website</dt>
+                    <dd><a href="https://loowz.com/" target="_blank" rel="noopener noreferrer">loowz.com</a></dd>
+                    <dt>Developer privacy policy (reference)</dt>
+                    <dd><a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">loowz.com/privacy</a></dd>
+                </dl>
+            </article>
+
+            <a href="index.html" class="nav-back">← Return to product page</a>
+        </main>
+    </div>
+</body>
+
+</html>
